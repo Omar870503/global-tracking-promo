@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Global Tracking — Storyboard video promocional (28 s)</title>
+<link rel="stylesheet" href="../assets/fonts/gf.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#04070d;color:#e6edf7;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body.render > *:not(#render-host){display:none !important}
+  body.render{background:#000;margin:0}
+  #render-host{display:none}
+  body.render #render-host{display:block}
+  #render-host .scene{transform:none !important}
+
+  /* ---------- storyboard page chrome ---------- */
+  .pagehead{max-width:1560px;margin:0 auto;padding:44px 40px 8px}
+  .pagehead h1{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;letter-spacing:-.02em}
+  .pagehead p{color:#93a4bd;font-size:15px;margin-top:10px;max-width:1080px;line-height:1.6}
+  .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px}
+  .card{background:#0b1220;border:1px solid #1b2740;border-radius:14px;padding:14px 16px}
+  .card b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f7391;font-weight:700}
+  .card span{display:block;font-size:15px;margin-top:6px;color:#e6edf7;font-weight:600}
+
+  table.plan{width:100%;border-collapse:collapse;margin-top:26px;font-size:14px}
+  table.plan th{text-align:left;color:#5f7391;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid #1b2740}
+  table.plan td{padding:11px 12px;border-bottom:1px solid #101a2c;vertical-align:top;line-height:1.5;color:#c8d4e6}
+  table.plan td:first-child{color:#22d3ee;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.plan td.msg{color:#f1f5fb;font-weight:600}
+
+  .boards{display:flex;flex-wrap:wrap;gap:30px 26px;padding:38px 40px 10px;max-width:1560px;margin:0 auto}
+  .boardwrap{width:360px}
+  .artboard{width:360px;height:640px;position:relative;overflow:hidden;border-radius:16px;border:1px solid #1e2a44;background:#000;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+  .artboard .scene{transform:scale(.3333333);transform-origin:top left;position:absolute;left:0;top:0}
+  .cap{margin-top:12px}
+  .cap .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e6edf7}
+  .cap .t .n{background:#22d3ee;color:#04222b;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800}
+  .cap .t .d{margin-left:auto;color:#67809f;font-weight:600;font-variant-numeric:tabular-nums}
+  .cap .h{font-size:14px;font-weight:600;color:#a8d8ea;margin-top:7px;line-height:1.35}
+  .cap .a{font-size:12.5px;color:#8397b3;margin-top:6px;line-height:1.5}
+
+  .decisions{max-width:1560px;margin:10px auto 60px;padding:0 40px}
+  .dbox{background:#0b1220;border:1px solid #1b2740;border-radius:16px;padding:20px 24px}
+  .dbox h2{font-family:'Sora',sans-serif;font-size:19px;font-weight:700;margin-bottom:10px}
+  .dbox ul{margin-left:18px;color:#a9bad1;font-size:14px;line-height:1.75}
+  .dbox li b{color:#e6edf7}
+
+  /* =========== VIDEO FRAME DESIGN SYSTEM (1080 x 1920) =========== */
+  .scene{width:1080px;height:1920px;background:#060a14;color:#f3f7ff;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden;flex:none}
+  .scene h1,.scene .h1{font-family:'Sora',sans-serif}
+  .kicker{font-size:29px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#22d3ee}
+  .h1{font-size:92px;font-weight:800;line-height:1.04;letter-spacing:-.022em;color:#f6f9ff}
+  .grad{background:linear-gradient(93deg,#22d3ee 0%,#34d399 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:42px;font-weight:500;line-height:1.3;color:#a9bad1}
+
+  .chip{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;
+    padding:15px 30px;border-radius:999px;background:rgba(11,18,32,.86);border:1px solid rgba(148,163,184,.26);
+    font-size:29px;font-weight:600;color:#d7e1ef;letter-spacing:.01em;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  .chip i{width:15px;height:15px;border-radius:50%;background:#fbbf24;box-shadow:0 0 18px rgba(251,191,36,.95);display:block}
+
+  .attr{position:absolute;z-index:8;left:0;right:0;bottom:14px;text-align:center;font-size:19px;font-weight:500;color:rgba(148,163,184,.62);pointer-events:none}
+  .mapcard .attr{font-size:14px;bottom:9px;left:auto;right:12px;text-align:right;color:rgba(71,85,105,.78)}
+
+  /* map mosaic */
+  .mapbox{position:relative;overflow:hidden;background:#08101d}
+  .mapbox .mapinner{position:absolute;z-index:1}
+  .mapbox img.tile{position:absolute;width:256px;height:256px;display:block}
+  .mapbox svg.overlay{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+  .routeBase{fill:none;stroke:rgba(34,211,238,.28);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+  .route{fill:none;stroke:#22d3ee;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 16px rgba(34,211,238,.95))}
+
+  .stop{position:absolute;z-index:4;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',sans-serif;font-weight:700;font-size:25px;background:#0b1220;border:3px solid #34d399;color:#a7f3d0;
+    box-shadow:0 0 0 9px rgba(52,211,153,.12),0 8px 22px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
+  .stop.done{background:#34d399;border-color:#a7f3d0;color:#052e1e;box-shadow:0 0 0 10px rgba(52,211,153,.22),0 0 30px rgba(52,211,153,.55)}
+  .stop.next{background:#22d3ee;border-color:#c5f6ff;color:#04222b;box-shadow:0 0 0 12px rgba(34,211,238,.25),0 0 38px rgba(34,211,238,.8)}
+  .stop.wait{background:#0b1220;border-color:#5b6c86;color:#93a4bd;box-shadow:0 0 0 9px rgba(148,163,184,.08)}
+  .truck{position:absolute;z-index:5;width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);
+    background:#e0fbff;border:7px solid #22d3ee;box-shadow:0 0 0 14px rgba(34,211,238,.18),0 0 34px rgba(34,211,238,.95)}
+
+  .maplabel{position:absolute;z-index:6;display:flex;align-items:center;gap:18px;padding:22px 28px;border-radius:24px;
+    background:rgba(8,14,26,.9);border:1px solid rgba(94,118,155,.34);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .maplabel .pulse{width:20px;height:20px;border-radius:50%;background:#34d399;box-shadow:0 0 0 9px rgba(52,211,153,.18),0 0 22px rgba(52,211,153,.9);flex:none}
+  .mlTitle{font-size:33px;font-weight:700;color:#f1f6ff;line-height:1.2;white-space:nowrap}
+  .mlSub{font-size:27px;font-weight:500;color:#93a8c4;margin-top:6px;white-space:nowrap}
+
+  .footpill{position:absolute;z-index:6;left:50%;bottom:74px;transform:translateX(-50%);white-space:nowrap;
+    padding:23px 44px;border-radius:999px;background:rgba(6,10,20,.8);border:1px solid rgba(148,163,184,.22);
+    font-size:37px;font-weight:600;color:#e7eefb;letter-spacing:-.01em}
+
+  .panel{background:rgba(12,20,35,.92);border:1px solid rgba(94,118,155,.28);border-radius:28px;box-shadow:0 34px 90px rgba(0,0,0,.5)}
+
+  .brandrow{display:flex;align-items:center;gap:20px}
+  .mark{width:70px;height:70px;border-radius:19px;background:linear-gradient(135deg,#22d3ee,#34d399);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 36px rgba(34,211,238,.38);flex:none}
+  .brandname{font-family:'Sora',sans-serif;font-size:42px;font-weight:700;letter-spacing:-.015em;color:#f6f9ff}
+
+  .glow{position:absolute;border-radius:50%;filter:blur(150px);pointer-events:none;z-index:0}
+
+  /* ---------- S1 ---------- */
+  .s1 .fadeTop{position:absolute;left:0;right:0;top:0;height:1020px;z-index:5;
+    background:linear-gradient(180deg,#060a14 0%,#060a14 30%,rgba(6,10,20,.9) 58%,rgba(6,10,20,0) 100%)}
+  .s1copy{position:absolute;z-index:6;left:74px;top:212px;width:940px}
+  .s1copy .h1{margin-top:30px}
+  .s1label{left:70px;top:1352px}
+
+  /* ---------- S2 (light app dashboard, faithful to the real UI) ---------- */
+  .s2head{position:absolute;z-index:6;left:74px;top:196px;width:940px}
+  .s2head .brandrow{margin-bottom:32px}
+  .s2head .h1{font-size:80px}
+  .s2 .window{position:absolute;z-index:5;left:48px;top:604px;width:984px;border-radius:30px;overflow:hidden;
+    background:#eef1f6;border:1px solid rgba(94,118,155,.34);box-shadow:0 44px 110px rgba(0,0,0,.62)}
+  .winbar{height:62px;display:flex;align-items:center;gap:12px;padding:0 26px;background:#0c1425;border-bottom:1px solid rgba(94,118,155,.22)}
+  .wd{width:14px;height:14px;border-radius:50%;background:#2a3a54}
+  .wintitle{margin-left:16px;font-size:23px;font-weight:600;color:#8fa3c0}
+  .winbody{display:flex}
+  .sidebar{width:170px;background:#111827;padding:18px 10px;display:flex;flex-direction:column;gap:5px}
+  .sbitem{display:flex;align-items:center;gap:10px;padding:13px 13px;border-radius:11px;font-size:19px;font-weight:600;color:#9ca3af}
+  .sbitem.active{background:#2563eb;color:#fff}
+  .sbitem .ic{width:11px;height:11px;border-radius:3px;background:currentColor;opacity:.85;display:block;flex:none}
+  .wmain{flex:1;min-width:0;padding:18px;display:flex;flex-direction:column;gap:16px;background:#eef1f6}
+  .kpigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{background:#fff;border:1px solid #e2e7ef;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .kpiLabel{font-size:18px;font-weight:600;color:#6b7280}
+  .kpiVal{font-family:'Sora',sans-serif;font-size:46px;font-weight:800;color:#111827;line-height:1.1;margin-top:5px;letter-spacing:-.02em}
+  .kpiTrend{font-size:17px;font-weight:700;color:#059669;margin-top:4px}
+  .kpigrid .kpi:nth-child(3) .kpiTrend,.kpigrid .kpi:nth-child(4) .kpiTrend{color:#2563eb}
+  .mainrow{display:flex;gap:16px}
+  .mapcard{width:430px;height:780px;border-radius:20px;border:1px solid #dbe1ea;flex:none;box-shadow:0 8px 22px rgba(15,23,42,.07)}
+  .listcard{flex:1;min-width:0;height:780px;border-radius:20px;background:#fff;border:1px solid #e2e7ef;padding:18px 16px;display:flex;flex-direction:column;gap:11px;box-shadow:0 8px 22px rgba(15,23,42,.05)}
+  .lcTitle{font-family:'Sora',sans-serif;font-size:24px;font-weight:700;color:#111827;margin-bottom:2px}
+  .lrow{background:#f8fafc;border:1px solid #e5e9f0;border-radius:14px;padding:13px 14px}
+  .lrTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .lrName{font-size:20px;font-weight:700;color:#111827;white-space:nowrap}
+  .pill{font-size:15px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .pill.live{background:#dbeafe;color:#1d4ed8}
+  .pill.ok{background:#d1fae5;color:#047857}
+  .pill.wait{background:#e5e7eb;color:#4b5563}
+  .lrSub{font-size:18px;color:#6b7280;margin-top:5px;font-weight:500}
+  .expBtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 0;border-radius:13px;background:#2563eb;color:#fff;font-size:21px;font-weight:700;box-shadow:0 10px 26px rgba(37,99,235,.32)}
+  .s2 .mapcard .routeBase{stroke:rgba(37,99,235,.2)}
+  .s2 .mapcard .route{stroke:#2563eb;filter:drop-shadow(0 0 10px rgba(37,99,235,.45))}
+  .s2 .mapcard .stop.done{background:#059669;border-color:#a7f3d0;color:#fff;box-shadow:0 0 0 8px rgba(5,150,105,.14)}
+  .s2 .mapcard .stop.next{background:#2563eb;border-color:#bfdbfe;color:#fff;box-shadow:0 0 0 9px rgba(37,99,235,.16)}
+  .s2 .mapcard .stop.wait{background:#fff;border-color:#94a3b8;color:#64748b;box-shadow:0 0 0 6px rgba(100,116,139,.08)}
+  .s2 .mapcard .truck{background:#fff;border-color:#2563eb;box-shadow:0 0 0 10px rgba(37,99,235,.16),0 0 18px rgba(37,99,235,.5)}
+  .s2 .mapcard::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(15,23,42,.04)}
+
+  /* ---------- S3 ---------- */
+  .s3 .fadeTop{position:absolute;left:0;right:0;top:0;height:900px;z-index:5;
+    background:linear-gradient(180deg,#060a14 0%,#060a14 32%,rgba(6,10,20,.9) 60%,rgba(6,10,20,0) 100%)}
+  .s3copy{position:absolute;z-index:6;left:74px;top:196px;width:940px}
+  .s3copy .h1{font-size:88px;margin-top:28px}
+  .s3copy .sub{margin-top:26px;font-size:40px}
+  .reordercard{position:absolute;z-index:7;left:56px;right:56px;bottom:84px;padding:30px 34px 32px}
+  .rcHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .rcTitle{font-family:'Sora',sans-serif;font-size:31px;font-weight:700;color:#eaf2ff}
+  .rcHint{font-size:24px;font-weight:600;color:#8fe9ff}
+  .rrow{display:flex;align-items:center;gap:18px;padding:19px 22px;border-radius:20px;background:rgba(10,17,30,.85);border:1px solid rgba(94,118,155,.2)}
+  .rrow.first{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.09)}
+  .rrow + .rrow{margin-top:12px}
+  .grip{display:flex;flex-direction:column;gap:5px;flex:none}
+  .grip span{width:8px;height:8px;border-radius:50%;background:#5b6c86;display:block}
+  .rnum{width:46px;height:46px;border-radius:14px;background:#0b1220;border:2px solid #34d399;color:#a7f3d0;font-family:'Sora',sans-serif;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
+  .rrow.first .rnum{background:#22d3ee;border-color:#c5f6ff;color:#04222b}
+  .rtext{flex:1;min-width:0}
+  .rname{font-size:27px;font-weight:700;color:#eef4ff;line-height:1.25}
+  .raddr{font-size:23px;color:#8698b5;font-weight:500;margin-top:4px}
+
+  /* ---------- S4 (light driver app) ---------- */
+  .s4copy{position:absolute;z-index:6;left:74px;top:190px;width:900px}
+  .s4copy .h1{font-size:84px;margin-top:28px}
+  .s4chips{position:absolute;z-index:7;left:74px;top:1120px;display:flex;flex-direction:column;gap:18px;width:424px}
+  .fchip{display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:22px;background:rgba(12,20,35,.9);border:1px solid rgba(94,118,155,.28);box-shadow:0 18px 46px rgba(0,0,0,.45)}
+  .fchip .tick{width:42px;height:42px;border-radius:50%;background:rgba(52,211,153,.18);border:2px solid #34d399;display:flex;align-items:center;justify-content:center;flex:none}
+  .fchip .txt{font-size:27px;font-weight:600;color:#dfe8f6;line-height:1.3}
+  .phone{position:absolute;z-index:5;right:92px;top:610px;width:492px;height:1120px;border-radius:66px;background:#f4f6fa;
+    border:10px solid #1c2740;box-shadow:0 50px 130px rgba(0,0,0,.72),0 0 0 2px rgba(34,211,238,.14),0 0 140px rgba(34,211,238,.22);overflow:hidden}
+  .notch{position:absolute;z-index:9;top:20px;left:50%;transform:translateX(-50%);width:150px;height:34px;border-radius:999px;background:#0b1220}
+  .scr{position:relative;z-index:2;padding:74px 26px 0}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;font-size:23px;font-weight:700;color:#0f172a;padding:0 10px 0 20px}
+  .stDots{display:flex;gap:7px;align-items:flex-end}
+  .stDots i{display:block;width:8px;border-radius:3px;background:#0f172a}
+  .scrHead{margin-top:32px}
+  .scrTitle{font-family:'Sora',sans-serif;font-size:41px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
+  .scrSub{font-size:24px;font-weight:500;color:#64748b;margin-top:6px}
+  .prog{height:12px;border-radius:999px;background:#dde3ec;margin-top:18px;overflow:hidden}
+  .prog span{display:block;height:100%;width:38%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#10b981)}
+  .nextCard{margin-top:24px;padding:24px 24px 26px;border-radius:24px;background:#fff;border:1px solid #dbe3ee;box-shadow:0 14px 34px rgba(15,23,42,.09)}
+  .lbl{font-size:20px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2563eb}
+  .nextName{font-size:32px;font-weight:700;color:#0f172a;margin-top:11px;line-height:1.2}
+  .nextAddr{font-size:24px;font-weight:500;color:#64748b;margin-top:5px}
+  .btns{display:flex;gap:13px;margin-top:22px}
+  .btn{flex:1;text-align:center;padding:19px 0;border-radius:16px;font-size:26px;font-weight:700}
+  .btn.main{background:#2563eb;color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.32)}
+  .btn.ghost{background:#fff;border:1px solid #cbd5e1;color:#1e293b}
+  .evCard{margin-top:20px;padding:20px;border-radius:24px;background:#fff;border:1px solid #e2e7ef;box-shadow:0 14px 34px rgba(15,23,42,.07)}
+  .evThumb{height:188px;border-radius:16px;background:linear-gradient(135deg,#cbd5e1 0%,#94a3b8 50%,#b6c2d2 100%);position:relative;overflow:hidden;border:1px solid #e2e8f0}
+  .evThumb::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),transparent 62%)}
+  .evTag{position:absolute;z-index:2;left:14px;bottom:14px;padding:9px 16px;border-radius:11px;background:rgba(15,23,42,.78);font-size:21px;font-weight:600;color:#f1f5f9}
+  .evDone{display:flex;align-items:center;gap:13px;margin-top:18px}
+  .evDone .tick{width:38px;height:38px;border-radius:50%;background:#d1fae5;border:2px solid #10b981;display:flex;align-items:center;justify-content:center;flex:none}
+  .evDone .t{font-size:24px;font-weight:600;color:#047857}
+  .botnav{position:absolute;left:24px;right:24px;bottom:24px;z-index:4;display:flex;justify-content:space-around;align-items:center;padding:16px 0 18px;border-radius:22px;background:#fff;border:1px solid #e2e7ef;box-shadow:0 10px 26px rgba(15,23,42,.08)}
+  .bnItem{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:19px;font-weight:600;color:#94a3b8}
+  .bnItem i{width:24px;height:24px;border-radius:8px;background:currentColor;display:block}
+  .bnItem.on{color:#2563eb}
+
+  /* ---------- S5 (live monitoring: dark map, 3 routes + playback) ---------- */
+  .s5 .fadeTop{position:absolute;left:0;right:0;top:0;height:1000px;z-index:5;
+    background:linear-gradient(180deg,#060a14 0%,#060a14 30%,rgba(6,10,20,.88) 58%,rgba(6,10,20,0) 100%)}
+  .s5copy{position:absolute;z-index:6;left:74px;top:192px;width:940px}
+  .s5copy .h1{font-size:90px;margin-top:28px}
+  .s5copy .sub{margin-top:24px;font-size:40px}
+  .fleetrow{position:absolute;z-index:7;left:56px;top:842px;display:flex;gap:12px}
+  .fleet{display:flex;align-items:center;gap:12px;padding:15px 22px;border-radius:999px;background:rgba(8,14,26,.88);border:1px solid rgba(94,118,155,.32);font-size:25px;font-weight:600;color:#dbe6f5;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .fleet i{width:14px;height:14px;border-radius:50%;display:block;flex:none}
+  .playcard{position:absolute;z-index:7;left:56px;right:56px;bottom:84px;padding:30px 34px 34px}
+  .pcHead{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .pcTitle{font-family:'Sora',sans-serif;font-size:32px;font-weight:700;color:#eaf2ff}
+  .pcSub{font-size:24px;font-weight:500;color:#8fa4c1;margin-top:6px}
+  .playBtn{width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#34d399);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 14px 34px rgba(34,211,238,.34)}
+  .track{margin-top:30px;height:12px;border-radius:999px;background:#22304a;position:relative}
+  .trackFill{position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#34d399)}
+  .knob{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:#f0fdff;border:7px solid #22d3ee;box-shadow:0 0 26px rgba(34,211,238,.9)}
+  .times{display:flex;justify-content:space-between;margin-top:20px;font-size:24px;font-weight:600;color:#8fa4c1}
+
+  /* ---------- S6 ---------- */
+  .s6copy{position:absolute;z-index:6;left:74px;top:186px;width:932px;text-align:center}
+  .s6copy .h1{font-size:90px;margin-top:26px}
+  .s6copy .sub{margin-top:22px;font-size:38px}
+  .shieldWrap{position:absolute;z-index:5;left:50%;top:716px;transform:translateX(-50%);width:384px;height:384px;display:flex;align-items:center;justify-content:center}
+  .ring{position:absolute;border-radius:50%;border:2px solid rgba(34,211,238,.28)}
+  .ring.r1{width:384px;height:384px}
+  .ring.r2{width:298px;height:298px;border-color:rgba(34,211,238,.42)}
+  .shieldGlow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.34),rgba(34,211,238,0) 68%)}
+  .secCards{position:absolute;z-index:6;left:56px;right:56px;top:1128px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .secCard{padding:26px 26px 28px;border-radius:26px;background:rgba(12,20,35,.92);border:1px solid rgba(94,118,155,.28);box-shadow:0 26px 66px rgba(0,0,0,.46)}
+  .scIco{width:56px;height:56px;border-radius:16px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.32);display:flex;align-items:center;justify-content:center}
+  .scTitle{font-family:'Sora',sans-serif;font-size:31px;font-weight:700;color:#f1f7ff;margin-top:18px;line-height:1.2;letter-spacing:-.012em}
+  .scDesc{font-size:25px;font-weight:500;color:#93a8c4;margin-top:10px;line-height:1.34}
+
+  /* ---------- S7 ---------- */
+  .s7wrap{position:absolute;z-index:6;left:70px;right:70px;top:140px;bottom:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .s7mark{width:172px;height:172px;border-radius:46px}
+  .s7name{font-family:'Sora',sans-serif;font-size:100px;font-weight:800;letter-spacing:-.03em;color:#f8fbff;margin-top:32px;line-height:1}
+  .s7tag{font-size:41px;font-weight:600;color:#a9bad1;margin-top:24px;line-height:1.3}
+  .s7pills{display:flex;gap:14px;margin-top:30px}
+  .s7pill{padding:13px 28px;border-radius:999px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.26);font-size:25px;font-weight:600;color:#b6c6dc}
+  .s7status{margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .devbadge{display:flex;align-items:center;gap:16px;padding:19px 36px;border-radius:999px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);font-size:34px;font-weight:700;color:#fde68a;box-shadow:0 16px 44px rgba(251,191,36,.16)}
+  .devbadge i{width:16px;height:16px;border-radius:50%;background:#fbbf24;box-shadow:0 0 20px rgba(251,191,36,.95);display:block}
+  .s7line{font-size:36px;font-weight:500;color:#b9c8dd;line-height:1.4;max-width:820px}
+  .roadmap{margin-top:6px;padding:17px 34px;border-radius:24px;border:1px dashed rgba(34,211,238,.5);background:rgba(34,211,238,.08);
+    font-size:28px;font-weight:600;color:#9fe8fa;line-height:1.35;max-width:780px}
+  .cta{margin-top:52px;display:flex;align-items:center;gap:22px;padding:34px 58px;border-radius:999px;background:linear-gradient(93deg,#22d3ee,#34d399);color:#04222b;font-family:'Sora',sans-serif;font-size:45px;font-weight:800;letter-spacing:-.01em;box-shadow:0 30px 80px rgba(34,211,238,.38)}
+  .ctaSmall{margin-top:26px;font-size:29px;font-weight:600;color:#8296b3}
+  .s7foot{position:absolute;z-index:6;left:0;right:0;bottom:76px;text-align:center;font-size:26px;font-weight:500;color:#5f7391}
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE CHROME (hidden in render mode) ======================= -->
+<header class="pagehead">
+  <h1>Global Tracking — Storyboard del video promocional</h1>
+  <p>Plan visual de los 7 cuadros del video vertical de 28 segundos (1080×1920, 30 fps). Cada cuadro de abajo es el diseño real que se animará. El contenido sale del repositorio: la interfaz de escritorio usa el tema real de la app (fondo claro, azul #2563eb, barra lateral oscura y navegación «Pedidos / Rutas / Monitoreo / Geocercas / Choferes / Vehículos»), y solo se muestran funciones que la plataforma ya implementa. El link público de seguimiento para clientes B2B, que en el repositorio está diseñado pero aún sin endpoint, se anuncia como «muy pronto» en el cuadro final. Los números y direcciones de los mockups son de ejemplo. El símbolo de ruta del logo es provisional: el repo no tiene logo propio.</p>
+  <div class="cards">
+    <div class="card"><b>Formato</b><span>Vertical 9:16 · 1080×1920</span></div>
+    <div class="card"><b>Duración</b><span>28 s (límite 30 s)</span></div>
+    <div class="card"><b>Ritmo</b><span>30 fps · cortes cada 3–4 s</span></div>
+    <div class="card"><b>Idioma</b><span>Español (mercado Chile)</span></div>
+    <div class="card"><b>Audio</b><span>Música synth + SFX de UI</span></div>
+    <div class="card"><b>Referencia</b><span>Estilo YouTube Shorts</span></div>
+  </div>
+  <table class="plan">
+    <thead><tr><th>Tiempo</th><th>Escena</th><th>Mensaje al cliente</th><th>Visual y animación</th></tr></thead>
+    <tbody>
+      <tr><td>0.0–3.0 s</td><td>1 · Gancho</td><td class="msg">«¿Dónde está tu entrega ahora mismo?»</td><td>Mapa oscuro de Santiago a sangre; una ruta cian se dibuja sola, las paradas aparecen en secuencia y el marcador «En camino · llega en 12 min» pulsa.</td></tr>
+      <tr><td>3.0–7.0 s</td><td>2 · Revelación de producto</td><td class="msg">«Todo tu despacho en una sola pantalla»</td><td>Entra la ventana de la plataforma (tema claro real): KPIs con contadores animados, mapa de Santiago, lista de rutas y botón «Exportar a Excel».</td></tr>
+      <tr><td>7.0–11.5 s</td><td>3 · Rutas</td><td class="msg">«Arma la ruta y ordena las paradas»</td><td>Mapa con paradas numeradas; la secuencia se recalcula y la tarjeta de paradas muestra el reordenamiento con un gesto de arrastre.</td></tr>
+      <tr><td>11.5–16.0 s</td><td>4 · App del conductor</td><td class="msg">«Tu conductor navega y cierra cada parada con fotos»</td><td>Teléfono con la app (tema claro): siguiente parada, Navegar / Llegué, geocerca que marca la llegada, evidencia fotográfica y visita cerrada.</td></tr>
+      <tr><td>16.0–20.0 s</td><td>5 · Monitoreo en vivo</td><td class="msg">«Mira toda tu flota en movimiento»</td><td>Mapa con tres rutas de colores, marcadores en movimiento, chips de flota y tarjeta de reproducción del recorrido con línea de tiempo que avanza.</td></tr>
+      <tr><td>20.0–24.0 s</td><td>6 · Seguridad</td><td class="msg">«Tus datos, protegidos por diseño»</td><td>Escudo con anillos; 4 tarjetas reales en cascada: JWT + BCrypt, sesiones de un solo uso, datos aislados por empresa, evidencia privada con URLs firmadas.</td></tr>
+      <tr><td>24.0–28.0 s</td><td>7 · Estado y llamada a la acción</td><td class="msg">«En desarrollo, etapa final — solicita acceso anticipado»</td><td>Logo, badge ámbar «En desarrollo · etapa final», aviso «muy pronto: link de seguimiento público», botón CTA con brillo que barre y cierre con fade.</td></tr>
+    </tbody>
+  </table>
+</header>
+
+<section class="boards">
+
+  <!-- ============ SCENE 1 · HOOK ============ -->
+  <div class="boardwrap">
+    <div class="artboard">
+      <section class="scene s1" data-scene="1">
+        <div class="mapbox" data-mx="110" data-my="40" style="width:1080px;height:1920px">
+          <svg class="overlay" viewBox="0 0 1080 1920">
+            <path class="routeBase" d="M 128 1716 C 290 1600 372 1622 470 1478 S 610 1210 716 1088 S 862 828 758 706 S 432 578 336 438"/>
+            <path class="route" d="M 128 1716 C 290 1600 372 1622 470 1478 S 610 1210 716 1088 S 862 828 758 706 S 432 578 336 438"/>
+          </svg>
+          <div class="stop done" style="left:128px;top:1716px">1</div>
+          <div class="stop done" style="left:470px;top:1478px">2</div>
+          <div class="stop next" style="left:716px;top:1088px">3</div>
+          <div class="stop wait" style="left:758px;top:706px">4</div>
+          <div class="stop wait" style="left:336px;top:438px">5</div>
+          <div class="truck" style="left:582px;top:1308px"></div>
+        </div>
+        <div class="fadeTop"></div>
+        <div class="chip"><i></i>En desarrollo · etapa final</div>
+        <div class="s1copy">
+          <div class="kicker">Logística en tiempo real</div>
+          <h1 class="h1">¿Dónde está<br>tu entrega<br><span class="grad">ahora mismo?</span></h1>
+        </div>
+        <div class="maplabel s1label">
+          <div class="pulse"></div>
+          <div>
+            <div class="mlTitle">Pedido #4821 · En camino</div>
+            <div class="mlSub">Llega en 12 min · Parada 3 de 8</div>
+          </div>
+        </div>
+        <div class="footpill">Cada camión. Cada ruta. En vivo.</div>
+        <div class="attr">Mapa: © Esri, HERE, Garmin, © OpenStreetMap contributors</div>
+      </section>
+    </div>
+    <div class="cap">
+      <div class="t"><span class="n">1</span>Gancho<span class="d">0.0–3.0 s</span></div>
+      <div class="h">«¿Dónde está tu entrega ahora mismo?»</div>
+      <div class="a">Mapa de Santiago a sangre. La ruta se dibuja sola, las paradas aparecen en secuencia y el marcador «En camino» pulsa sobre la ruta.</div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 2 · PRODUCT REVEAL (light dashboard) ============ -->
+  <div class="boardwrap">
+    <div class="artboard">
+      <section class="scene s2" data-scene="2">
+        <div class="glow" style="width:900px;height:900px;left:-260px;top:-320px;background:rgba(34,211,238,.16)"></div>
+        <div class="glow" style="width:800px;height:800px;right:-280px;bottom:-260px;background:rgba(52,211,153,.13)"></div>
+        <div class="chip"><i></i>En desarrollo · etapa final</div>
+        <div class="s2head">
+          <div class="brandrow">
+            <div class="mark">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M7 30c5-11 10-4 14-11s6-9 12-12" stroke="#04222b" stroke-width="4.4" stroke-linecap="round"/><circle cx="7" cy="30" r="3.6" fill="#04222b"/><circle cx="33" cy="7" r="3.6" fill="#04222b"/></svg>
+            </div>
+            <div class="brandname">Global Tracking</div>
+          </div>
+          <h1 class="h1">Todo tu despacho en una sola pantalla</h1>
+        </div>
+
+        <div class="window">
+          <div class="winbar">
+            <span class="wd"></span><span class="wd"></span><span class="wd"></span>
+            <div class="wintitle">Panel de Control</div>
+          </div>
+          <div class="winbody">
+            <aside class="sidebar">
+              <div class="sbitem active"><i class="ic"></i><span>Panel</span></div>
+              <div class="sbitem"><i class="ic"></i><span>Pedidos</span></div>
+              <div class="sbitem"><i class="ic"></i><span>Rutas</span></div>
+              <div class="sbitem"><i class="ic"></i><span>Monitoreo</span></div>
+              <div class="sbitem"><i class="ic"></i><span>Geocercas</span></div>
+              <div class="sbitem"><i class="ic"></i><span>Choferes</span></div>
+              <div class="sbitem"><i class="ic"></i><span>Vehículos</span></div>
+            </aside>
+            <div class="wmain">
+              <div class="kpigrid">
+                <div class="kpi"><div class="kpiLabel">Entregas hoy</div><div class="kpiVal">128</div><div class="kpiTrend">+12%</div></div>
+                <div class="kpi"><div class="kpiLabel">A tiempo</div><div class="kpiVal">96%</div><div class="kpiTrend">+3 pts</div></div>
+                <div class="kpi"><div class="kpiLabel">Rutas activas</div><div class="kpiVal">6</div><div class="kpiTrend">en curso</div></div>
+                <div class="kpi"><div class="kpiLabel">Choferes</div><div class="kpiVal">9</div><div class="kpiTrend">en línea</div></div>
+              </div>
+              <div class="mainrow">
+                <div class="mapcard mapbox" data-theme="light" data-mx="520" data-my="700" style="width:430px;height:780px">
+                  <svg class="overlay" viewBox="0 0 430 780">
+                    <path class="routeBase" d="M 46 716 C 118 660 142 676 188 592 S 252 444 292 380 S 352 248 310 192 S 178 144 142 90"/>
+                    <path class="route" d="M 46 716 C 118 660 142 676 188 592 S 252 444 292 380 S 352 248 310 192 S 178 144 142 90"/>
+                  </svg>
+                  <div class="stop done" style="left:46px;top:716px;width:36px;height:36px;font-size:17px">1</div>
+                  <div class="stop next" style="left:292px;top:380px;width:36px;height:36px;font-size:17px">2</div>
+                  <div class="stop wait" style="left:142px;top:90px;width:36px;height:36px;font-size:17px">3</div>
+                  <div class="truck" style="left:236px;top:484px;width:24px;height:24px;border-width:5px"></div>
+                  <div class="attr">© Esri, HERE, © OpenStreetMap contributors</div>
+                </div>
+                <div class="listcard">
+                  <div class="lcTitle">Rutas de hoy</div>
+                  <div class="lrow">
+                    <div class="lrTop"><span class="lrName">Ruta 14 · Camión A</span><span class="pill live">En camino</span></div>
+                    <div class="lrSub">8 paradas · 3 completadas</div>
+                  </div>
+                  <div class="lrow">
+                    <div class="lrTop"><span class="lrName">Ruta 12 · Furgón B</span><span class="pill ok">Entregada</span></div>
+                    <div class="lrSub">6 paradas · 6 completadas</div>
+                  </div>
+                  <div class="lrow">
+                    <div class="lrTop"><span class="lrName">Ruta 09 · Furgón C</span><span class="pill wait">Pendiente</span></div>
+                    <div class="lrSub">5 paradas · 0 completadas</div>
+                  </div>
+                  <div class="expBtn">Exportar a Excel</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footpill">Pedidos desde Excel/SAP importados automáticamente</div>
+      </section>
+    </div>
+    <div class="cap">
+      <div class="t"><span class="n">2</span>Revelación de producto<span class="d">3.0–7.0 s</span></div>
+      <div class="h">«Todo tu despacho en una sola pantalla»</div>
+      <div class="a">Ventana con el tema claro real de la app: KPIs animados, mapa de Santiago, rutas del día y «Exportar a Excel». Pie: importación automática desde Excel/SAP.</div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 3 · ROUTE PLANNING ============ -->
+  <div class="boardwrap">
+    <div class="artboard">
+      <section class="scene s3" data-scene="3">
+        <div class="mapbox" data-mx="180" data-my="80" style="width:1080px;height:1920px">
+          <svg class="overlay" viewBox="0 0 1080 1920">
+            <path class="routeBase" d="M 180 1240 C 260 1120 380 1140 470 1020 S 580 800 690 740 S 850 620 800 500 S 560 400 470 320 S 300 260 250 220"/>
+            <path class="route" d="M 180 1240 C 260 1120 380 1140 470 1020 S 580 800 690 740 S 850 620 800 500 S 560 400 470 320 S 300 260 250 220"/>
+          </svg>
+          <div class="stop done" style="left:180px;top:1240px">1</div>
+          <div class="stop done" style="left:470px;top:1020px">2</div>
+          <div class="stop next" style="left:690px;top:740px">3</div>
+          <div class="stop wait" style="left:800px;top:500px">4</div>
+          <div class="stop wait" style="left:470px;top:320px">5</div>
+          <div class="stop wait" style="left:250px;top:220px">6</div>
+          <div class="truck" style="left:580px;top:860px"></div>
+        </div>
+        <div class="fadeTop"></div>
+        <div class="chip"><i></i>En desarrollo · etapa final</div>
+        <div class="s3copy">
+          <div class="kicker">Planificación de rutas</div>
+          <h1 class="h1">Arma la ruta y<br>ordena las paradas</h1>
+          <p class="sub">Secuencia sugerida automáticamente. Reordena con un toque.</p>
+        </div>
+        <div class="attr">Mapa: © Esri, HERE, Garmin, © OpenStreetMap contributors</div>
+        <div class="panel reordercard">
+          <div class="rcHead">
+            <div class="rcTitle">Paradas de la ruta</div>
+            <div class="rcHint">Reordenada ✓</div>
+          </div>
+          <div class="rrow first">
+            <div class="grip"><span></span><span></span><span></span></div>
+            <div class="rnum">3</div>
+            <div class="rtext">
+              <div class="rname">Distribuidora Los Andes</div>
+              <div class="raddr">Av. Providencia 1234 · Santiago</div>
+            </div>
+          </div>
+          <div class="rrow">
+            <div class="grip"><span></span><span></span><span></span></div>
+            <div class="rnum">4</div>
+            <div class="rtext">
+              <div class="rname">Minimarket Ñuñoa</div>
+              <div class="raddr">Av. Irarrázaval 3400 · Ñuñoa</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="cap">
+      <div class="t"><span class="n">3</span>Rutas<span class="d">7.0–11.5 s</span></div>
+      <div class="h">«Arma la ruta y ordena las paradas»</div>
+      <div class="a">Mapa con paradas numeradas. La ruta se recalcula y la tarjeta de paradas muestra el reordenamiento con un gesto de arrastre.</div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 4 · DRIVER APP (light phone) ============ -->
+  <div class="boardwrap">
+    <div class="artboard">
+      <section class="scene s4" data-scene="4">
+        <div class="glow" style="width:900px;height:900px;right:-320px;top:420px;background:rgba(34,211,238,.18)"></div>
+        <div class="glow" style="width:700px;height:700px;left:-300px;bottom:-200px;background:rgba(52,211,153,.12)"></div>
+        <div class="chip"><i></i>En desarrollo · etapa final</div>
+        <div class="s4copy">
+          <div class="kicker">App del conductor</div>
+          <h1 class="h1">Tu conductor navega y cierra cada parada <span class="grad">con fotos</span></h1>
+        </div>
+        <div class="s4chips">
+          <div class="fchip">
+            <div class="tick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="txt">Su ruta del día en el teléfono</div>
+          </div>
+          <div class="fchip">
+            <div class="tick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="txt">Llegada marcada por geocerca</div>
+          </div>
+          <div class="fchip">
+            <div class="tick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="txt">Fotos de entrega y motivo si falla</div>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="statusbar">
+              <span>09:41</span>
+              <span class="stDots"><i style="height:8px"></i><i style="height:13px"></i><i style="height:18px"></i></span>
+            </div>
+            <div class="scrHead">
+              <div class="scrTitle">Ruta 14</div>
+              <div class="scrSub">8 paradas · 3 completadas</div>
+              <div class="prog"><span></span></div>
+            </div>
+            <div class="nextCard">
+              <div class="lbl">Siguiente parada</div>
+              <div class="nextName">Distribuidora Los Andes</div>
+              <div class="nextAddr">Av. Providencia 1234, Santiago</div>
+              <div class="btns">
+                <div class="btn main">Navegar</div>
+                <div class="btn ghost">Llegué</div>
+              </div>
+            </div>
+            <div class="evCard">
+              <div class="lbl" style="color:#64748b">Cerrar visita</div>
+              <div class="evThumb" style="margin-top:14px">
+                <div class="evTag">Evidencia · 2 fotos</div>
+              </div>
+              <div class="evDone">
+                <div class="tick"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#10b981" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="t">Visita cerrada · 09:42</div>
+              </div>
+            </div>
+          </div>
+          <div class="botnav">
+            <div class="bnItem on"><i></i>Ruta</div>
+            <div class="bnItem"><i></i>Mapa</div>
+            <div class="bnItem"><i></i>Historial</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="cap">
+      <div class="t"><span class="n">4</span>App del conductor<span class="d">11.5–16.0 s</span></div>
+      <div class="h">«Tu conductor navega y cierra cada parada con fotos»</div>
+      <div class="a">Teléfono con la app en tema claro: siguiente parada, Navegar / Llegué, geocerca que marca la llegada, evidencia de 2 fotos y visita cerrada.</div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 5 · LIVE MONITORING + PLAYBACK ============ -->
+  <div class="boardwrap">
+    <div class="artboard">
+      <section class="scene s5" data-scene="5">
+        <div class="mapbox" data-mx="230" data-my="120" style="width:1080px;height:1920px">
+          <svg class="overlay" viewBox="0 0 1080 1920">
+            <!-- Route B · emerald -->
+            <path class="routeBase" style="stroke:rgba(52,211,153,.25)" d="M 96 1584 C 214 1540 322 1574 416 1512 S 588 1462 668 1492"/>
+            <path class="route" style="stroke:#34d399;filter:drop-shadow(0 0 16px rgba(52,211,153,.9))" d="M 96 1584 C 214 1540 322 1574 416 1512 S 588 1462 668 1492"/>
+            <!-- Route C · amber -->
+            <path class="routeBase" style="stroke:rgba(251,191,36,.25)" d="M 716 760 C 800 812 884 826 924 908 S 974 1040 1022 1084"/>
+            <path class="route" style="stroke:#fbbf24;filter:drop-shadow(0 0 16px rgba(251,191,36,.9))" d="M 716 760 C 800 812 884 826 924 908 S 974 1040 1022 1084"/>
+            <!-- Route A · cyan -->
+            <path class="routeBase" d="M 100 1452 C 250 1378 322 1420 438 1316 S 560 1126 672 1060 S 852 986 806 892"/>
+            <path class="route" d="M 100 1452 C 250 1378 322 1420 438 1316 S 560 1126 672 1060 S 852 986 806 892"/>
+          </svg>
+          <!-- stops A -->
+          <div class="stop done" style="left:100px;top:1452px;width:42px;height:42px;font-size:20px">1</div>
+          <div class="stop next" style="left:438px;top:1316px;width:42px;height:42px;font-size:20px">2</div>
+          <div class="stop wait" style="left:672px;top:1060px;width:42px;height:42px;font-size:20px">3</div>
+          <div class="stop wait" style="left:806px;top:892px;width:42px;height:42px;font-size:20px">4</div>
+          <!-- stops B/C -->
+          <div class="stop" style="left:96px;top:1584px;width:38px;height:38px;font-size:18px;border-color:#34d399;color:#a7f3d0">1</div>
+          <div class="stop" style="left:668px;top:1492px;width:38px;height:38px;font-size:18px;border-color:#34d399;color:#a7f3d0">2</div>
+          <div class="stop" style="left:716px;top:760px;width:38px;height:38px;font-size:18px;border-color:#fbbf24;color:#fde68a">1</div>
+          <div class="stop" style="left:1022px;top:1084px;width:38px;height:38px;font-size:18px;border-color:#fbbf24;color:#fde68a">2</div>
+          <!-- trucks -->
+          <div class="truck" style="left:556px;top:1216px"></div>
+          <div class="truck" style="left:400px;top:1516px;width:28px;height:28px;border-width:6px;border-color:#34d399;box-shadow:0 0 0 12px rgba(52,211,153,.18),0 0 30px rgba(52,211,153,.9)"></div>
+          <div class="truck" style="left:916px;top:896px;width:28px;height:28px;border-width:6px;border-color:#fbbf24;box-shadow:0 0 0 12px rgba(251,191,36,.18),0 0 30px rgba(251,191,36,.9)"></div>
+        </div>
+        <div class="fadeTop"></div>
+        <div class="chip"><i></i>En desarrollo · etapa final</div>
+        <div class="s5copy">
+          <div class="kicker">Monitoreo en vivo</div>
+          <h1 class="h1">Mira toda tu flota en movimiento</h1>
+          <p class="sub">Mapa en vivo con todas las rutas. Y repetición del recorrido de cada camión.</p>
+        </div>
+        <div class="fleetrow">
+          <div class="fleet"><i style="background:#22d3ee"></i>Ruta 14 · Camión A</div>
+          <div class="fleet"><i style="background:#34d399"></i>Ruta 12 · Furgón B</div>
+          <div class="fleet"><i style="background:#fbbf24"></i>Ruta 09 · Furgón C</div>
+        </div>
+        <div class="attr">Mapa: © Esri, HERE, Garmin, © OpenStreetMap contributors</div>
+        <div class="panel playcard">
+          <div class="pcHead">
+            <div>
+              <div class="pcTitle">Reproducción de ruta</div>
+              <div class="pcSub">Ruta 14 · Camión A · Hoy</div>
+            </div>
+            <div class="playBtn">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#04222b"/></svg>
+            </div>
+          </div>
+          <div class="track">
+            <div class="trackFill"></div>
+            <div class="knob"></div>
+          </div>
+          <div class="times"><span>08:15</span><span>11:40</span></div>
+        </div>
+      </section>
+    </div>
+    <div class="cap">
+      <div class="t"><span class="n">5</span>Monitoreo en vivo<span class="d">16.0–20.0 s</span></div>
+      <div class="h">«Mira toda tu flota en movimiento»</div>
+      <div class="a">Tres rutas de colores sobre el mapa con marcadores en movimiento, chips de flota y la tarjeta de reproducción del recorrido con línea de tiempo que avanza.</div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 6 · SECURITY (real facts) ============ -->
+  <div class="boardwrap">
+    <div class="artboard">
+      <section class="scene s6" data-scene="6">
+        <div class="glow" style="width:900px;height:900px;left:90px;top:520px;background:rgba(34,211,238,.15)"></div>
+        <div class="chip"><i></i>En desarrollo · etapa final</div>
+        <div class="s6copy">
+          <div class="kicker">Seguridad</div>
+          <h1 class="h1">Tus datos, protegidos por diseño</h1>
+          <p class="sub">Controles en cada capa: acceso, sesión, datos y evidencia.</p>
+        </div>
+        <div class="shieldWrap">
+          <div class="shieldGlow"></div>
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <svg width="198" height="198" viewBox="0 0 120 120" fill="none">
+            <path d="M60 6l44 16v32c0 27-17.5 48.5-44 60C33.5 102.5 16 81 16 54V22L60 6z" fill="rgba(34,211,238,.14)" stroke="#22d3ee" stroke-width="4"/>
+            <path d="M42 61l12 12 24-26" stroke="#34d399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="secCards">
+          <div class="secCard">
+            <div class="scIco"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.6" stroke="#22d3ee" stroke-width="2.2"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="#22d3ee" stroke-width="2.2"/></svg></div>
+            <div class="scTitle">Acceso con JWT y BCrypt</div>
+            <div class="scDesc">Contraseñas con hash BCrypt y tokens firmados por la API.</div>
+          </div>
+          <div class="secCard">
+            <div class="scIco"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 11-3.2-6.4" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v5h-5" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="scTitle">Sesiones de un solo uso</div>
+            <div class="scDesc">Refresh tokens rotativos: si se reutilizan, la sesión se revoca.</div>
+          </div>
+          <div class="secCard">
+            <div class="scIco"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="7" rx="2.2" stroke="#22d3ee" stroke-width="2.2"/><rect x="3.5" y="13" width="17" height="7" rx="2.2" stroke="#34d399" stroke-width="2.2"/><circle cx="8" cy="7.5" r="1.4" fill="#22d3ee"/><circle cx="8" cy="16.5" r="1.4" fill="#34d399"/></svg></div>
+            <div class="scTitle">Datos aislados por empresa</div>
+            <div class="scDesc">Cada cuenta ve solo lo suyo: alcance validado en cada consulta y en el mapa.</div>
+          </div>
+          <div class="secCard">
+            <div class="scIco"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.6" stroke="#22d3ee" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" stroke="#34d399" stroke-width="2.2"/></svg></div>
+            <div class="scTitle">Evidencia en almacenamiento privado</div>
+            <div class="scDesc">Fotos de entrega con URLs firmadas que expiran en una hora.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="cap">
+      <div class="t"><span class="n">6</span>Seguridad<span class="d">20.0–24.0 s</span></div>
+      <div class="h">«Tus datos, protegidos por diseño»</div>
+      <div class="a">Escudo con anillos; las 4 tarjetas entran en cascada. Todas describen protecciones implementadas en el repositorio (JWT+BCrypt, rotación de refresh tokens, alcance por empresa en API y mapa, fotos privadas con URLs firmadas de 1 h).</div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 7 · STATUS + CTA ============ -->
+  <div class="boardwrap">
+    <div class="artboard">
+      <section class="scene s7" data-scene="7">
+        <div class="glow" style="width:1000px;height:1000px;left:40px;top:140px;background:rgba(34,211,238,.16)"></div>
+        <div class="glow" style="width:800px;height:800px;left:140px;bottom:-260px;background:rgba(52,211,153,.14)"></div>
+        <div class="chip"><i></i>En desarrollo · etapa final</div>
+        <div class="s7wrap">
+          <div class="mark s7mark">
+            <svg width="96" height="96" viewBox="0 0 40 40" fill="none"><path d="M7 30c5-11 10-4 14-11s6-9 12-12" stroke="#04222b" stroke-width="4.4" stroke-linecap="round"/><circle cx="7" cy="30" r="3.6" fill="#04222b"/><circle cx="33" cy="7" r="3.6" fill="#04222b"/></svg>
+          </div>
+          <div class="s7name">Global Tracking</div>
+          <div class="s7tag">Logística en tiempo real para<br>PyMEs de Chile</div>
+          <div class="s7pills">
+            <span class="s7pill">Distribución</span>
+            <span class="s7pill">Mayoristas</span>
+            <span class="s7pill">Alimentos</span>
+          </div>
+          <div class="s7status">
+            <div class="devbadge"><i></i>En desarrollo — etapa final</div>
+            <div class="s7line">Estamos afinando los últimos detalles.<br>Sé de los primeros en usarlo.</div>
+            <div class="roadmap">Muy pronto: link público para que tus clientes sigan su pedido en vivo</div>
+          </div>
+          <div class="cta">Solicita acceso anticipado <span>→</span></div>
+          <div class="ctaSmall">Escríbenos por WhatsApp · +56 9 7192 3505</div>
+        </div>
+        <div class="s7foot">Global Tracking · Hecho para logística chilena</div>
+      </section>
+    </div>
+    <div class="cap">
+      <div class="t"><span class="n">7</span>Estado y CTA<span class="d">24.0–28.0 s</span></div>
+      <div class="h">«En desarrollo, etapa final — solicita acceso anticipado»</div>
+      <div class="a">Logo provisional, badge ámbar de estado, aviso del link público «muy pronto», botón CTA con brillo que barre y fade final. URL/contacto son editables.</div>
+    </div>
+  </div>
+
+</section>
+
+<footer class="decisions">
+  <div class="dbox">
+    <h2>Para confirmar antes de producir (mi recomendación va primero)</h2>
+    <ul>
+      <li><b>Logo:</b> no hay logo propio en el repositorio (favicon.svg y hero.png son plantillas de Vite; icon.png de la app móvil es una plantilla genérica). Usé un símbolo de ruta provisional. Si tienes un logo o nombre de marca distinto, lo reemplazo antes de renderizar.</li>
+      <li><b>UI de los cuadros:</b> los mockups siguen el tema real de la app (claro, azul #2563eb, barra lateral #111827, navegación Pedidos/Rutas/Monitoreo/Geocercas/Choferes/Vehículos) pero no son capturas reales: el frontend no funciona sin la API .NET y una base de datos demo. Recomiendo mockups fieles (rápido y limpio); si prefieres capturas reales, hay que levantar el stack y sembrar datos demo.</li>
+      <li><b>Link público de seguimiento:</b> está diseñado en el repo (tabla `tracking_tokens`), pero todavía no tiene endpoint ni página implementados, así que lo anuncio como «muy pronto» en el cuadro 7 en vez de mostrarlo funcionando; el cuadro 5 pasa a Monitoreo en vivo + reproducción de rutas, que sí están implementados.</li>
+      <li><b>Seguridad:</b> las 4 tarjetas describen lo que existe: JWT propio con BCrypt, refresh tokens con rotación y revocación, alcance por empresa en API/SignalR, fotos privadas con URLs firmadas de 1 h. Ojo para el producto: las políticas RLS del repo están como `USING (true)`, o sea el aislamiento real hoy es a nivel de API, no de base de datos; no lo afirmo como «row level security» en el video.</li>
+      <li><b>CTA:</b> ¿qué URL, WhatsApp o correo reemplaza «Escríbenos para coordinar una demo»? Si no lo defines, ese texto genérico queda.</li>
+      <li><b>Voz en off:</b> recomiendo música synth + texto en pantalla (ritmo Shorts). Si la quieres, puedo generar una voz en español con el sintetizador local de Windows.</li>
+      <li><b>Extra:</b> ¿quieres también una variante 16:9 de 28 s para web/landing, o solo el vertical 9:16?</li>
+    </ul>
+  </div>
+</footer>
+
+<div id="render-host"></div>
+
+<script>
+(function () {
+  // Build tile mosaics for every .mapbox
+  document.querySelectorAll('.mapbox').forEach(function (box) {
+    var mx = +(box.dataset.mx || 0), my = +(box.dataset.my || 0);
+    var prefix = box.dataset.theme === 'light' ? 'g13_' : 'd13_';
+    var inner = document.createElement('div');
+    inner.className = 'mapinner';
+    inner.style.left = (-mx) + 'px';
+    inner.style.top = (-my) + 'px';
+    inner.style.width = '1536px';
+    inner.style.height = '2048px';
+    for (var x = 2485; x <= 2490; x++) {
+      for (var y = 4902; y <= 4909; y++) {
+        var img = document.createElement('img');
+        img.className = 'tile';
+        img.src = '../assets/tiles/' + prefix + x + '_' + y + '.jpg';
+        img.style.left = ((x - 2485) * 256) + 'px';
+        img.style.top = ((y - 4902) * 256) + 'px';
+        img.style.maxWidth = 'none';
+        inner.appendChild(img);
+      }
+    }
+    box.insertBefore(inner, box.firstChild);
+  });
+})();
+</script>
+</body>
+</html>

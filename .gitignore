@@ -1,0 +1,18 @@
+# local tooling (portable ffmpeg build, ~440 MB)
+tools/
+
+# render intermediates
+video/out/frames/
+video/out/samples/
+video/out/build.log
+video/out/*.jpg
+
+# harness metadata
+.atl/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# generated audio
+video/out/music.wav
