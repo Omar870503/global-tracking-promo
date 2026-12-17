@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SR = 48000;
-const DUR = 28;
+const DUR = 45;
 const N = SR * DUR;
 
 const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -125,19 +125,19 @@ export function renderMusic(outPath) {
   const BEAT = 0.625;
   const EIGHTH = 0.3125;
 
-  const GROOVE_START = 2.5;
-  const GROOVE_END = 25.6;
+  const GROOVE_START = 4.0;
+  const GROOVE_END = 42.0;
 
-  for (let b = 0; b * BAR < 27.2; b++) {
+  for (let b = 0; b * BAR < DUR - 0.8; b++) {
     const t0 = b * BAR;
     const ch = BARS[b % BARS.length];
     const chordDur = Math.min(BAR + 0.9, DUR - t0 - 0.05);
     pad(t0, chordDur, ch.notes, 0.085);
 
-    const arpPattern = [0, 1, 2, 3, 2, 1, 0, 2];
+    const arpPattern = b % 2 === 0 ? [0, 1, 2, 3, 2, 1, 0, 2] : [3, 2, 1, 0, 1, 2, 3, 1];
     for (let e = 0; e < 8; e++) {
       const te = t0 + e * EIGHTH;
-      if (te > 25.9) break;
+      if (te > GROOVE_END + 0.4) break;
       const introQuiet = te < 1.6 ? 0.55 : 1;
       pluck(te, ch.arp[arpPattern[e]], 0.085 * introQuiet, e % 2 ? 0.45 : -0.45);
     }
@@ -151,18 +151,18 @@ export function renderMusic(outPath) {
     if (beatInBar === 0 || beatInBar === 2) bass(t, ch.root, 0.55, 0.34);
     kick(t, 0.46);
   }
-  for (let t = GROOVE_START + 5.0; t < GROOVE_END; t += EIGHTH) {
+  for (let t = GROOVE_START + 4.0; t < GROOVE_END; t += EIGHTH) {
     const off = Math.abs(((t - GROOVE_START) / EIGHTH) % 2 - 1) < 0.01;
     hat(t, off ? 0.075 : 0.05, off ? 0.35 : -0.3, off ? 0.03 : 0.016);
   }
 
   // final chord + riser
-  riser(24.2, 2.6, 0.12);
-  pad(25.9, 2.05, [45, 57, 64, 69, 71], 0.1);
-  kick(26.25, 0.4);
-  bass(26.25, 45, 1.1, 0.3);
-  pluck(26.25, 76, 0.12, -0.3);
-  pluck(26.56, 81, 0.1, 0.3);
+  riser(40.6, 2.6, 0.12);
+  pad(42.9, 2.05, [45, 57, 64, 69, 71], 0.1);
+  kick(43.1, 0.4);
+  bass(43.1, 45, 1.3, 0.3);
+  pluck(43.1, 76, 0.12, -0.3);
+  pluck(43.4, 81, 0.1, 0.3);
 
   // ---------- master ----------
   let peak = 0;
@@ -170,7 +170,7 @@ export function renderMusic(outPath) {
     const t = i / SR;
     let g = 1;
     if (t < 0.02) g = t / 0.02;
-    if (t > 26.6) g = Math.max(0, 1 - (t - 26.6) / 1.4);
+    if (t > DUR - 1.4) g = Math.max(0, 1 - (t - (DUR - 1.4)) / 1.4);
     L[i] = Math.tanh(L[i] * 1.15) * g;
     R[i] = Math.tanh(R[i] * 1.15) * g;
     peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));

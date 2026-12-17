@@ -1,6 +1,6 @@
 # Promo video pipeline
 
-Renders the 28 s Global Tracking promo (vertical 9:16 and wide 16:9) from the
+Renders the 45 s Global Tracking promo (vertical 9:16 and wide 16:9) from the
 approved storyboard design, with a synthesized synth soundtrack.
 
 ## Layout
@@ -13,8 +13,8 @@ approved storyboard design, with a synthesized synth soundtrack.
 | `timeline.js` | Deterministic animation engine: `window.__renderAt(seconds)` |
 | `music.mjs` | Synthesizes `out/music.wav` (pad + arpeggio + bass + drums + riser) |
 | `build.mjs` | Frames via Playwright → H.264/AAC mux with the portable ffmpeg |
-| `out/global-tracking-promo-9x16.mp4` | 1080×1920, 30 fps, 28 s |
-| `out/global-tracking-promo-16x9.mp4` | 1920×1080, 30 fps, 28 s |
+| `out/global-tracking-promo-9x16.mp4` | 1080×1920, 30 fps, 45 s |
+| `out/global-tracking-promo-16x9.mp4` | 1920×1080, 30 fps, 45 s |
 
 ## Commands
 
@@ -32,13 +32,13 @@ on PATH).
 
 | Scene | Window | Content |
 | --- | --- | --- |
-| 1 | 0.0–3.0 s | Hook: live map, route draws itself |
-| 2 | 3.0–7.0 s | Web dashboard reveal, KPI count-up |
-| 3 | 7.0–11.5 s | Route planning + stop reorder |
-| 4 | 11.5–16.0 s | Driver app: geofence, photo evidence |
-| 5 | 16.0–20.0 s | Live fleet monitoring + route playback |
-| 6 | 20.0–24.0 s | Security (JWT/BCrypt, rotating refresh tokens, per-company scope, signed private photos) |
-| 7 | 24.0–28.0 s | Status badge + CTA |
+| 1 | 0.0–4.5 s | Hook: live map, route draws itself |
+| 2 | 4.5–12.0 s | Web dashboard reveal, KPI count-up |
+| 3 | 12.0–19.0 s | Route planning + stop reorder |
+| 4 | 19.0–26.0 s | Driver app: geofence, photo evidence |
+| 5 | 26.0–32.5 s | Live fleet monitoring + route playback |
+| 6 | 32.5–40.0 s | Security (JWT/BCrypt, rotating refresh tokens, per-company scope, signed private photos) |
+| 7 | 40.0–45.0 s | Status badge + CTA |
 
 ## CTA contact
 

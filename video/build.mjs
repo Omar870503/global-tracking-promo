@@ -79,12 +79,14 @@ async function renderSamples(browser, times) {
   }
 }
 
-async function renderFrames(browser, key, fps, total) {
+async function renderFrames(browser, key, fps) {
   const fmt = FORMATS[key];
   const dir = path.join(outDir, 'frames', key);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const { page, cdp, context, problems } = await openPage(browser, fmt.mode);
+  const total = await page.evaluate(() => window.__TOTAL);
+  console.log(`[${key}] duration ${total}s @ ${fps} fps`);
   const frames = Math.round(total * fps);
   const t0 = Date.now();
   for (let i = 0; i < frames; i++) {
@@ -139,11 +141,10 @@ try {
       console.log('music.wav', m.bytes, 'bytes');
     }
     const fps = Number(args.fps || 30);
-    const total = 28;
     const keys = args.format === 'both' || !args.format ? ['9x16', '16x9'] : [args.format];
     for (const key of keys) {
       if (!FORMATS[key]) throw new Error('unknown format ' + key);
-      const { dir } = await renderFrames(browser, key, fps, total);
+      const { dir } = await renderFrames(browser, key, fps);
       const out = encode(key, dir, fps, audio);
       const stat = fs.statSync(out);
       console.log('WROTE', out, (stat.size / 1048576).toFixed(1) + ' MB');

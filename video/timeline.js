@@ -6,16 +6,20 @@
   const WIDE = qs.get('mode') === 'wide';
   if (WIDE) document.body.classList.add('wide');
 
-  const SPECS = [
-    { n: 1, start: 0.0, end: 3.0 },
-    { n: 2, start: 3.0, end: 7.0 },
-    { n: 3, start: 7.0, end: 11.5 },
-    { n: 4, start: 11.5, end: 16.0 },
-    { n: 5, start: 16.0, end: 20.0 },
-    { n: 6, start: 20.0, end: 24.0 },
-    { n: 7, start: 24.0, end: 28.0 },
-  ];
-  const TOTAL = 28;
+  // Durations tuned for comfortable reading (45 s total). Each scene's animation was
+  // authored for BASE_DUR seconds, so it is played at k = dur / BASE_DUR to keep the
+  // same choreography with slower pacing and a hold at the end of every scene.
+  const BASE_DUR = { 1: 3.0, 2: 4.0, 3: 4.5, 4: 4.5, 5: 4.0, 6: 4.0, 7: 4.0 };
+  const SCENE_DUR = { 1: 4.5, 2: 7.5, 3: 7.0, 4: 7.0, 5: 6.5, 6: 7.5, 7: 5.0 };
+  const SPECS = [];
+  (function () {
+    let acc = 0;
+    for (let n = 1; n <= 7; n++) {
+      SPECS.push({ n: n, start: acc, end: acc + SCENE_DUR[n] });
+      acc += SCENE_DUR[n];
+    }
+  })();
+  const TOTAL = SPECS[SPECS.length - 1].end;
 
   // ---------- tile mosaics (same as the storyboard) ----------
   document.querySelectorAll('.mapbox').forEach(function (box) {
@@ -444,14 +448,16 @@
 
     const el = sceneEls[idx];
     const root = WIDE && spec.n === 7 ? widel : el;
-    SCENE_FN[spec.n](tl, dur, el, root);
-    if (WIDE && spec.n !== 7) animateWideCopy(tl);
+    const k = dur / BASE_DUR[spec.n];
+    const ta = tl * k;
+    SCENE_FN[spec.n](ta, dur * k, el, root);
+    if (WIDE && spec.n !== 7) animateWideCopy(ta);
     lastIdx = idx;
 
     const fin = 1 - seg(t, spec.start, spec.start + 0.18);
     const fout = seg(t, spec.end - 0.16, spec.end);
     let o = Math.max(fin, fout);
-    if (t > 27.05) o = Math.max(o, seg(t, 27.05, 27.95));
+    if (t > TOTAL - 0.95) o = Math.max(o, seg(t, TOTAL - 0.95, TOTAL - 0.05));
     document.getElementById('fade').style.opacity = o.toFixed(3);
   }
 
