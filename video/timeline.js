@@ -465,8 +465,9 @@
     await Promise.all(pending);
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     document.querySelectorAll('.route').forEach((p) => { LEN.set(p, p.getTotalLength()); });
+    // offsetHeight is layout px: unaffected by the 16:9 scene scale, unlike getBoundingClientRect()
     const r3 = sceneEls[2].querySelectorAll('.rrow');
-    if (r3.length >= 2) ROW3_H = r3[0].getBoundingClientRect().height + 12;
+    if (r3.length >= 2) ROW3_H = r3[0].offsetHeight + 12;
     lastIdx = -1;
     renderAt(0);
     return true;
