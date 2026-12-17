@@ -200,13 +200,19 @@
     const rows = [...el.querySelectorAll('.rrow')];
     rows.forEach((r, i) => show(r, seg(tl, 1.55 + i * 0.12, 1.92 + i * 0.12), 18));
 
-    const g = easeInOut(seg(tl, 2.35, 2.95));
-    const lift = 1 + 0.025 * Math.sin(Math.PI * clamp(g));
-    rows[1].style.transform = 'translateY(' + (-ROW3_H * g).toFixed(2) + 'px) scale(' + lift.toFixed(4) + ')';
+    // drag reorder: the lifted row crosses above an opaque background so the two
+    // texts never show through each other; the displaced row slides down.
+    const g = easeInOut(seg(tl, 2.42, 2.86));
+    const swing = Math.sin(Math.PI * clamp(g));
+    const lift = 1 + 0.03 * swing;
+    rows[1].style.transform = 'translate(' + (-10 * swing).toFixed(2) + 'px,' + (-ROW3_H * g).toFixed(2) + 'px) scale(' + lift.toFixed(4) + ')';
     rows[0].style.transform = 'translateY(' + (ROW3_H * g).toFixed(2) + 'px)';
-    rows[1].style.zIndex = '2';
-    rows[1].style.boxShadow = '0 18px 40px rgba(0,0,0,.45)';
-    const swapped = tl > 2.92;
+    rows[1].style.zIndex = '3';
+    rows[0].style.zIndex = '1';
+    rows[1].style.background = g < 1 ? '#0d1728' : '';
+    rows[1].style.borderColor = g > 0 && g < 1 ? 'rgba(34,211,238,.55)' : '';
+    rows[1].style.boxShadow = '0 22px 46px rgba(0,0,0,.55)';
+    const swapped = tl > 2.88;
     if (swapped) { rows[1].classList.add('first'); rows[0].classList.remove('first'); }
     rows[1].querySelector('.rnum').textContent = swapped ? '3' : '4';
     rows[0].querySelector('.rnum').textContent = swapped ? '4' : '3';
